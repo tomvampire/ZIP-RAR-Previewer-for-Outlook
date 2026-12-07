@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework><OutputType>Exe</OutputType>
+    <PlatformTarget>x64</PlatformTarget><Prefer32Bit>false</Prefer32Bit>
+    <LangVersion>latest</LangVersion><AssemblyName>ZipRar.Previewer.Worker</AssemblyName>
+    <Version>1.0.0</Version><Product>ZIP/RAR Previewer for Outlook</Product><Company></Company><InformationalVersion>1.0.0-RC1</InformationalVersion><AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+    <NuGetAudit>true</NuGetAudit><NuGetAuditMode>all</NuGetAuditMode><WarningsAsErrors>NU1901;NU1902;NU1903;NU1904;NU1900;NU1905</WarningsAsErrors><CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SharpCompress" Version="0.50.12" />
+    <!-- SharpCompress net48 references newer assembly identities than its transitive package minima. -->
+    <PackageReference Include="System.Memory" Version="4.6.3" />
+    <PackageReference Include="System.Buffers" Version="4.6.1" />
+    <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.1.2" />
+    <PackageReference Include="bblanchon.PDFium.Win32" Version="160.0.8193" GeneratePathProperty="true" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Xml.Linq" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="All" />
+  </ItemGroup>
+  <Target Name="CopyPdfiumX64" AfterTargets="Build">
+    <ItemGroup>
+      <PdfNative Include="$(Pkgbblanchon_PDFium_Win32)/**/win-x64/**/pdfium.dll;$(Pkgbblanchon_PDFium_Win32)/**/x64/**/pdfium.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(PdfNative)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" Condition="'@(PdfNative)' != ''" />
+  </Target>
+</Project>

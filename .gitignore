@@ -1,0 +1,37 @@
+# Build outputs and local NuGet cache
+[Bb]in/
+[Oo]bj/
+/artifacts/
+/artifacts-failed-*/
+/worker-intermediates-failed-*/
+/packages/
+*.binlog
+
+# IDE / user settings
+.vs/
+.vscode/
+*.user
+*.suo
+*.rsuser
+
+# Local diagnostics and deployment evidence
+*.log
+*.log.*
+backup/
+backups/
+install-journal.json
+commit-result.json
+undo-result.json
+update-journal.json
+build-manifest.json
+*.reg
+
+# Secrets and machine-specific files
+.env
+.env.*
+*.pfx
+*.p12
+*.key
+*.pem
+Thumbs.db
+Desktop.ini
