@@ -3,7 +3,7 @@ param()
 $ErrorActionPreference='Stop'
 $localLow=Join-Path $env:USERPROFILE 'AppData\LocalLow'
 Write-Host "=== ZIP/RAR Previewer for Outlook logs ==="
-$logs=@(Get-ChildItem -LiteralPath $localLow -Filter 'ZipRar-Previewer-1.0.0-RC1-*.log*' -File -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 3)
+$logs=@(Get-ChildItem -LiteralPath $localLow -Filter 'ZipRar-Previewer-1.0.*-RC1-*.log*' -File -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 3)
 if($logs.Count -eq 0){Write-Host 'No release log found.'}
 foreach($log in $logs){Write-Host "--- $($log.Name) | $($log.LastWriteTime) ---";Get-Content -LiteralPath $log.FullName -Tail 120}
 Write-Host "=== DWG Previewer logs ==="

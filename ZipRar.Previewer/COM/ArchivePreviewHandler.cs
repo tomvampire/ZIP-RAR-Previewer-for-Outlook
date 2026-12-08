@@ -23,7 +23,7 @@ namespace ZipRar.Previewer.COM
 
         public ArchivePreviewHandler()
         {
-            TraceLog.Write("Dependencies: isolated archive worker 1.0.0-RC1; UI lifecycle 1.0.0-RC1");
+            TraceLog.Write("Dependencies: isolated archive worker 1.0.1-RC1; UI lifecycle 1.0.1-RC1");
         }
 
         public void Initialize(IStream stream, uint mode)

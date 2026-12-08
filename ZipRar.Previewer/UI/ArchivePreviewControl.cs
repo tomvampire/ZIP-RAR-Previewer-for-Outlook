@@ -74,8 +74,8 @@ namespace ZipRar.Previewer.UI
             left.Panel1.Controls.Add(_tree); left.Panel2.Controls.Add(_list); split.Panel1.Controls.Add(left); split.Panel2.Controls.Add(_preview);
             var bar=new FlowLayoutPanel {Dock=DockStyle.Top,Height=32,WrapContents=false}; bar.Controls.Add(_prev);bar.Controls.Add(_next);bar.Controls.Add(_pageLabel);split.Panel2.Controls.Add(bar);
             _prev.Enabled=_next.Enabled=false;_prev.Visible=_next.Visible=false;
-            _prev.Click+=(a,b)=>{if(_lastEntry!=null&&_page>0){_page--;OpenBuiltIn(_lastEntry,".xlsx");}};
-            _next.Click+=(a,b)=>{if(_lastEntry!=null&&_page+1<_pages){_page++;OpenBuiltIn(_lastEntry,".xlsx");}};
+            _prev.Click+=(a,b)=>{if(_lastEntry!=null&&_page>0){_page--;OpenBuiltIn(_lastEntry,Path.GetExtension(_lastEntry.Name).ToLowerInvariant());}};
+            _next.Click+=(a,b)=>{if(_lastEntry!=null&&_page+1<_pages){_page++;OpenBuiltIn(_lastEntry,Path.GetExtension(_lastEntry.Name).ToLowerInvariant());}};
             Controls.Add(split); Controls.Add(_status); Controls.Add(_passwordPanel); Controls.Add(_manual);
         }
 
@@ -84,7 +84,7 @@ namespace ZipRar.Previewer.UI
             if (Closing) return;
             _password = null;
             _status.Text = "Reading Outlook attachment...";
-            ShowMessage("Opening archive...", "Reading attachment stream in background (v1.0.0-RC1). ");
+            ShowMessage("Opening archive...", "Reading attachment stream in background (v1.0.1-RC1). ");
             RunWork(token => read(token), bytes => { _reader = new ArchiveReader(bytes); Populate(); },
                 error => ShowError("Cannot read Outlook attachment stream", error));
         }
@@ -202,7 +202,7 @@ namespace ZipRar.Previewer.UI
                 }finally{_tree.EndUpdate();}
                 _loaded=true;_lastEntry=null; FillList("");
                 _manual.Visible=false;
-                _status.Text=entries.Count+" entries | Read-only | v1.0.0-RC1";
+                _status.Text=entries.Count+" entries | Read-only | v1.0.1-RC1";
                 TraceLog.Write("UI: tree complete");
                 ShowMessage("Archive opened", "Select a supported file to preview it.");
             }, error => HandleFailure(null, error));
@@ -232,7 +232,7 @@ namespace ZipRar.Previewer.UI
             if (Closing) return;
             ResetPage(); string ext=Path.GetExtension(info.Name).ToLowerInvariant();
             TraceLog.Write("Preview: request ext=" + ext + "; page=" + _page);
-            if(!IsText(ext)&&!IsImage(ext)&&ext!=".pdf"&&ext!=".docx"&&ext!=".doc"&&ext!=".xlsx"&&ext!=".dwg"){
+            if(!IsText(ext)&&!IsImage(ext)&&ext!=".pdf"&&ext!=".docx"&&ext!=".doc"&&ext!=".xlsx"&&ext!=".xls"&&ext!=".dwg"){
                 TraceLog.Write("Preview: unsupported ext="+ext);ShowMessage("Preview not available","This format is not supported in the isolated build. External preview handlers are never invoked.");return;}
             if(info.IsEncrypted&&String.IsNullOrEmpty(_password)){RequestPassword(info,"This file is encrypted. Enter its password.");return;}
             OpenBuiltIn(info,ext);
@@ -249,7 +249,7 @@ namespace ZipRar.Previewer.UI
                 else if(result.Image){using(var ms=new MemoryStream(result.Data,false))using(var source=Image.FromStream(ms,false,true)){if((long)source.Width*source.Height>2560000)throw new InvalidDataException("Unexpected rendered image size.");SetPreview(new PictureBox{SizeMode=PictureBoxSizeMode.Zoom,Image=new Bitmap(source)});}}
                 else {
                     string text=Encoding.UTF8.GetString(result.Data);
-                    if(ext==".xlsx") SetPreview(CreateWorksheet(text));
+                    if(ext==".xlsx"||ext==".xls") SetPreview(CreateWorksheet(text));
                     else if(ext==".dwg") ShowMessage("DWG thumbnail unavailable",text);
                     else if(ext==".doc") {
                         if(String.IsNullOrWhiteSpace(text)) ShowMessage("No body text found", "This DOC may contain only images or unsupported content.");
@@ -267,7 +267,7 @@ namespace ZipRar.Previewer.UI
                     } else SetPreview(new TextBox{Multiline=true,ReadOnly=true,WordWrap=false,ScrollBars=ScrollBars.Both,Text=text});
                 }
                 TraceLog.Write("Preview: displayed ext="+ext+"; page="+page+"; bytes="+result.Data.Length);
-                _pages=result.Pages;_prev.Visible=_next.Visible=ext==".xlsx"&&_pages>1;_prev.Enabled=page>0;_next.Enabled=page+1<_pages;_pageLabel.Text=(ext==".pdf"||(ext==".doc"&&result.Image)||_pages>1)?(page+1)+" / "+_pages:"";_status.Text=info.Name+(ext==".doc"?(result.Image?" | Approximate Word layout - read-only":" | Body text fallback - original layout not rendered"):" | Read-only");
+                _pages=result.Pages;_prev.Visible=_next.Visible=(ext==".xlsx"||ext==".xls")&&_pages>1;_prev.Enabled=page>0;_next.Enabled=page+1<_pages;_pageLabel.Text=(ext==".pdf"||(ext==".doc"&&result.Image)||_pages>1)?(page+1)+" / "+_pages:"";_status.Text=info.Name+(ext==".doc"?(result.Image?" | Approximate Word layout - read-only":" | Body text fallback - original layout not rendered"):" | Read-only");
             },error=>{TraceLog.Write("Preview: failed ext="+ext+"; type="+error.GetType().FullName);HandleFailure(info,error);});
         }
         // Convert the existing, bounded Worker TSV response to a read-only worksheet.

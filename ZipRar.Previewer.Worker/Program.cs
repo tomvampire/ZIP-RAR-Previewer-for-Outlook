@@ -29,7 +29,14 @@ internal static class Program
                 if(result.Length==0 || pages<1) throw new InvalidDataException("Empty render");
                 string ext=Path.GetExtension(args[1]).ToLowerInvariant();
                 if(ext==".pdf") { if(!image || pages!=2) throw new InvalidDataException("PDF page count mismatch"); result=Render.Preview(ext,File.ReadAllBytes(args[1]),1,out pages,out image); }
-                if(Path.GetFileName(args[1])=="styled.xlsx") {
+                if(ext==".xls") {
+                    string t=Encoding.UTF8.GetString(result);
+                    if(image||pages!=2||!t.Contains("A1\tC\u00f4ng tr\u00ecnh")||!t.Contains("B2\t1250")||!t.Contains("C2\t25.00%"))throw new InvalidDataException("XLS first sheet mismatch");
+                    result=Render.Preview(ext,File.ReadAllBytes(args[1]),1,out pages,out image);
+                    if(image||pages!=2||!Encoding.UTF8.GetString(result).Contains("Second sheet XLS"))throw new InvalidDataException("XLS second sheet mismatch");
+                    Console.WriteLine("XLS UNICODE, VALUES AND WORKSHEETS OK");
+                }
+                else if(Path.GetFileName(args[1])=="styled.xlsx") {
                     string t=Encoding.UTF8.GetString(result);
                     if(image||pages!=2||!t.Contains("NTC styled\t1F4E78\tFFFFFF\t1\t0\t14.0\tcenter")||!t.Contains("25.00%")||!t.Contains("1,250"))throw new InvalidDataException("Styled workbook mismatch");
                     result=Render.Preview(ext,File.ReadAllBytes(args[1]),1,out pages,out image);

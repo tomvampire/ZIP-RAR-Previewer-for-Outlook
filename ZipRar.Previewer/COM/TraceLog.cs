@@ -22,7 +22,7 @@ namespace ZipRar.Previewer.COM
                 string line = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff") + " [" + pid + "/t" + Thread.CurrentThread.ManagedThreadId + "] " + stage;
                 Debug.WriteLine(line);
                 string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-                string path = Path.Combine(Path.GetDirectoryName(local), "LocalLow", "ZipRar-Previewer-1.0.0-RC1-" + pid + ".log");
+                string path = Path.Combine(Path.GetDirectoryName(local), "LocalLow", "ZipRar-Previewer-1.0.1-RC1-" + pid + ".log");
                 lock (Gate)
                 {
                     if (File.Exists(path) && new FileInfo(path).Length >= 512 * 1024)

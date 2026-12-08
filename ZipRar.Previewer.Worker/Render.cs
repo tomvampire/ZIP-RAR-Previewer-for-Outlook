@@ -31,6 +31,7 @@ internal static class Render
                 }
             }
         }
+        if(ext==".xls") return Encoding.UTF8.GetBytes(LegacyXls.Read(bytes,page,out pages));
         if(ext==".doc") return LegacyDoc.Layout(bytes,page,out pages,out image);
         if(ext==".docx" || ext==".xlsx") return Encoding.UTF8.GetBytes(Office(bytes,ext,page,out pages));
         if(new[]{".txt",".csv",".log",".xml",".json",".ini",".md"}.Contains(ext)) {

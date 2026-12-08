@@ -3,11 +3,13 @@
     <TargetFramework>net48</TargetFramework><OutputType>Exe</OutputType>
     <PlatformTarget>x64</PlatformTarget><Prefer32Bit>false</Prefer32Bit>
     <LangVersion>latest</LangVersion><AssemblyName>ZipRar.Previewer.Worker</AssemblyName>
-    <Version>1.0.0</Version><Product>ZIP/RAR Previewer for Outlook</Product><Company></Company><InformationalVersion>1.0.0-RC1</InformationalVersion><AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Version>1.0.1</Version><AssemblyVersion>1.0.0.0</AssemblyVersion><FileVersion>1.0.1.0</FileVersion><Product>ZIP/RAR Previewer for Outlook</Product><Company></Company><InformationalVersion>1.0.1-RC1</InformationalVersion><AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
     <NuGetAudit>true</NuGetAudit><NuGetAuditMode>all</NuGetAuditMode><WarningsAsErrors>NU1901;NU1902;NU1903;NU1904;NU1900;NU1905</WarningsAsErrors><CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="ExcelDataReader" Version="3.9.0" />
+    <Reference Include="System.Data" />
     <PackageReference Include="SharpCompress" Version="0.50.12" />
     <!-- SharpCompress net48 references newer assembly identities than its transitive package minima. -->
     <PackageReference Include="System.Memory" Version="4.6.3" />
